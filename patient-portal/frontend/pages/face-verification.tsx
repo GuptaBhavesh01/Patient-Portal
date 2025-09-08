@@ -16,6 +16,7 @@ export default function FaceVerification() {
 
   const handleSubmit = async () => {
     if (!captured) return alert("Capture your face first.");
+
     try {
       const token = localStorage.getItem("token");
       if (!token) return alert("No token found. Please register/login first.");
@@ -24,10 +25,21 @@ export default function FaceVerification() {
       const payload = JSON.parse(atob(token.split(".")[1]));
       const userId = payload.id;
 
-      await API.post("/auth/face-enroll", { userId, image: captured });
+      // Send face image and token to backend
+      const res = await API.post(
+        "/auth/face-enroll",
+        { userId, image: captured },
+        { headers: { Authorization: `Bearer ${token}` } } // ✅ include token
+      );
+
+      // If backend returns a new token, store it
+      if (res.data.token) {
+        localStorage.setItem("token", res.data.token);
+      }
 
       alert("Face enrolled successfully!");
-      router.push("/login");
+      router.push("/patient-info"); // Redirect to patient info page
+
     } catch (err: any) {
       console.error(err.response?.data || err.message);
       alert(
