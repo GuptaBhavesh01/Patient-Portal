@@ -1,0 +1,145 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f7fa, #e1bee7);
+  font-family: Arial, sans-serif;
+}
+
+.form {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+  animation: fadeIn 1s ease-in-out;
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 20px;
+  color: #2e3b55;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.subtitle {
+  margin: 15px 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border: 1px solid #3f51b5;
+  box-shadow: 0 0 5px rgba(63, 81, 181, 0.5);
+}
+
+.button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #3f51b5;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.button:hover {
+  background: #283593;
+  transform: scale(1.05);
+}
+
+.buttonAlt {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #009688;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.buttonAlt:hover {
+  background: #00695c;
+  transform: scale(1.05);
+}
+
+.webcam {
+  border-radius: 10px;
+  margin: 10px 0;
+  border: 2px solid #ddd;
+}
+
+.divider {
+  margin: 20px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #ccc;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.switchText {
+  margin-top: 15px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.link {
+  color: #3f51b5;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: #283593;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

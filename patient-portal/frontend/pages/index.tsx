@@ -1,30 +1,33 @@
-import { useEffect, useState } from 'react';
-import API from '../lib/api';
-import Header from '../components/Header';
-import ProtectedRoute from '../components/ProtectedRoute';
+import { useRouter } from "next/router";
+import styles from "../styles/Landing.module.css";
 
-export default function Dashboard() {
-  const [user, setUser] = useState<any>(null);
-
-  useEffect(() => {
-    API.get('/patients/me')
-      .then(res => setUser(res.data))
-      .catch(() => setUser(null));
-  }, []);
+export default function LandingPage() {
+  const router = useRouter();
 
   return (
-    <ProtectedRoute>
-      <Header />
-      <h1>Dashboard</h1>
-      {user ? (
-        <div>
-          <p>Welcome, {user.name || user.email}</p>
-          <p>Email: {user.email}</p>
-          <p>Chronic Conditions: {user.chronicConditions?.join(', ') || 'None'}</p>
+    <div className={styles.container}>
+      <div className={styles.hero}>
+        <h1 className={styles.title}>Welcome to Patient Portal 🩺</h1>
+
+        {/* Simple 3D rotating model */}
+        <div className={styles.model}>
+          <div className={styles.cube}>
+            <div className={styles.face}>🩺</div>
+            <div className={styles.face}>💊</div>
+            <div className={styles.face}>🏥</div>
+            <div className={styles.face}>🧑‍⚕️</div>
+            <div className={styles.face}>📋</div>
+            <div className={styles.face}>❤️</div>
+          </div>
         </div>
-      ) : (
-        <p>Loading...</p>
-      )}
-    </ProtectedRoute>
+
+        <button
+          className={styles.startButton}
+          onClick={() => router.push("/register")}
+        >
+          Start
+        </button>
+      </div>
+    </div>
   );
 }
